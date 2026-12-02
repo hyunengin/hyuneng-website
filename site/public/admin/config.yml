@@ -329,7 +329,7 @@ collections:
                     widget: select
                     multiple: true
                     required: false
-                    options: [건진법]
+                    options: [건설공사]
           - name: safety-plan-review
             label: 안전관리계획서 검토
             widget: object
