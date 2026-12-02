@@ -1,4 +1,5 @@
 ---
+import SafetyPerformance from '../../components/SafetyPerformance.astro';
 import StructuralPerformance from '../../components/StructuralPerformance.astro';
 import SubLayout from '../../layouts/SubLayout.astro';
 import CourtPerformanceTabs from '../../components/CourtPerformanceTabs.astro';
@@ -35,7 +36,7 @@ const count = (tag: string) =>
   section="performance"
 
 >
-  {area.slug === 'structural-review' ? <StructuralPerformance /> : <>
+  {area.slug === 'structural-review' ? <StructuralPerformance /> : area.slug === 'safety-diagnosis' ? <SafetyPerformance /> : <>
   {area.slug === 'court-appraisal' && <CourtPerformanceTabs />}
   {
     filters.length > 0 && (

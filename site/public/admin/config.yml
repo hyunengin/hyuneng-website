@@ -286,3 +286,89 @@ collections:
                       name: tag
                       label: 분야
                       widget: string
+
+      - name: safety
+        label: 안전진단전문기관 실적
+        file: site/src/data/safety-performance.json
+        fields:
+          - name: safety-inspection
+            label: 안전점검
+            widget: object
+            fields:
+              - name: columns
+                widget: hidden
+                default: ["현장명", "수행연도", "분야"]
+              - name: keys
+                widget: hidden
+                default: ["title", "year", "tags"]
+              - name: filters
+                label: 분야 필터 버튼
+                label_singular: 분야
+                widget: list
+                field:
+                  name: filter
+                  label: 분야
+                  widget: string
+              - name: rows
+                label: 안전점검 실적 목록
+                label_singular: 실적
+                widget: list
+                add_to_top: true
+                collapsed: auto
+                summary: "{{year}} · {{title}}"
+                fields:
+                  - name: title
+                    label: 현장명
+                    widget: string
+                    hint: "현장명은 개인정보가 드러나지 않도록 가립니다."
+                  - name: year
+                    label: 수행연도
+                    widget: string
+                  - name: tags
+                    label: 분야
+                    widget: select
+                    multiple: true
+                    required: false
+                    options: [건진법]
+          - name: safety-plan-review
+            label: 안전관리계획서 검토
+            widget: object
+            fields:
+              - name: columns
+                widget: hidden
+                default: ["현장명", "수행연도", "분야"]
+              - name: keys
+                widget: hidden
+                default: ["title", "year", "tags"]
+              - name: filters
+                label: 분야 필터 버튼
+                label_singular: 분야
+                widget: list
+                field:
+                  name: filter
+                  label: 분야
+                  widget: string
+              - name: rows
+                label: 안전관리계획서 검토 실적 목록
+                label_singular: 실적
+                widget: list
+                add_to_top: true
+                collapsed: auto
+                summary: "{{year}} · {{title}}"
+                fields:
+                  - name: title
+                    label: 현장명
+                    widget: string
+                    hint: 현장명은 개인정보가 드러나지 않도록 가립니다.
+                  - name: year
+                    label: 수행연도
+                    widget: string
+                  - name: tags
+                    label: 분야
+                    widget: list
+                    required: false
+                    hint: 분야 필터 버튼이 있을 때만 적습니다. 보통 비워 둡니다.
+                    field:
+                      name: tag
+                      label: 분야
+                      widget: string

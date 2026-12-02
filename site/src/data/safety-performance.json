@@ -1,0 +1,46 @@
+{
+  "safety-inspection": {
+    "columns": [
+      "현장명",
+      "수행연도",
+      "분야"
+    ],
+    "keys": [
+      "title",
+      "year",
+      "tags"
+    ],
+    "filters": [
+      "건진법"
+    ],
+    "rows": [
+      {
+        "title": "다목적 ****복지관 건립공사",
+        "year": "2026",
+        "tags": [
+          "건진법"
+        ]
+      }
+    ]
+  },
+  "safety-plan-review": {
+    "columns": [
+      "현장명",
+      "수행연도",
+      "분야"
+    ],
+    "keys": [
+      "title",
+      "year",
+      "tags"
+    ],
+    "filters": [],
+    "rows": [
+      {
+        "title": "둔촌동 ***-* 에**** 강** 신축공사",
+        "year": "2026",
+        "tags": []
+      }
+    ]
+  }
+}
