@@ -52,6 +52,7 @@
 | "사업분야 문구 수정" | `site/src/data/business.json` |
 | "견적문의 분야 선택 항목 수정" | `site/src/data/company.json` → `inquiryCategories` |
 | "장비 목록 교체" | `site/src/data/equipment.json` (`sample: true` 항목은 예시이므로 실제 자료로 교체) |
+| "검색 결과 제목(회사명 옆 문구) 바꿔줘" | `site/src/data/company.json` → `titleKeywords` (메인 페이지 `<title>`·og:title 의 회사명 뒤에 붙음. 비우면 `slogan` 사용. 화면의 슬로건 문구와는 별개. 바꾼 뒤 네이버 서치어드바이저에서 메인 수집 요청을 하면 반영이 빨라짐) |
 | "방문자 수 / 유입 경로 보고 싶어" | 관리자 화면 오른쪽 아래 **방문 통계** 버튼(Cloudflare Web Analytics). 통계를 켜고 끄는 값은 `site/src/data/company.json` → `analytics.cloudflareToken` |
 
 ### 예시 데이터 주의
