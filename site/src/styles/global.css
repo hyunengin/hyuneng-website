@@ -493,6 +493,10 @@ table {
 .sub-content > * + .content-block {
   margin-top: 72px;
 }
+/* 페이지 제목 바로 아래에 오는 첫 블록은 다른 페이지와 같은 간격(제목 영역의 40px)만 사용 */
+.sub-content > .content-head + .content-block {
+  margin-top: 0;
+}
 .block-title {
   font-size: 22px;
   color: var(--navy);

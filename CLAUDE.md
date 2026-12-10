@@ -24,7 +24,7 @@
    │  ├─ licenses.json        면허보유현황
    │  ├─ certificates.json    인증서
    │  ├─ equipment.json       장비보유현황 (실제 장비 16종, 2026-10 반영)
-   │  ├─ qualifications.json  보유 기술자격 (면허보유현황 페이지 하단)
+   │  ├─ qualifications.json  보유 기술자격 (면허보유현황 페이지 맨 위, 그 아래에 "등록·신고 및 특허" 등록증 목록)
    │  └─ organization.json    조직도
    ├─ public/images/docs/     ← 등록증·인증서 이미지 (PDF → JPG 변환본, 개인정보 가림 처리됨)
    ├─ src/content/notices/    ← 공지사항 (.md 파일 1개 = 공지 1개)

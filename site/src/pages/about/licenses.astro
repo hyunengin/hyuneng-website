@@ -10,32 +10,6 @@ import qualifications from '../../data/qualifications.json';
   section="about"
   description="업무 수행을 위한 등록·신고 및 특허 보유 현황입니다."
 >
-  <div class="doc-grid">
-    {
-      licenses.map((l) => (
-        <div class="doc-card">
-          <div class="doc-thumb">
-            {l.image ? (
-              <a href={l.image} target="_blank" rel="noopener" aria-label={`${l.name} 크게 보기`}>
-                <img src={l.image} alt={l.name} loading="lazy" />
-              </a>
-            ) : (
-              <span class="doc-placeholder">
-                <Icon name="doc" size={40} />
-                {l.name}
-              </span>
-            )}
-          </div>
-          <div class="doc-body">
-            <h4>{l.name}</h4>
-            {l.number && <p>{l.number}</p>}
-            {l.issuer && <p>{l.issuer}</p>}
-          </div>
-        </div>
-      ))
-    }
-  </div>
-
   <section class="content-block">
     <h3 class="block-title">보유 기술자격</h3>
     <div class="qual-grid">
@@ -48,6 +22,35 @@ import qualifications from '../../data/qualifications.json';
             <div>
               <b>{q.name}</b>
               <span>{q.holder} · {q.year}년 취득</span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="content-block">
+    <h3 class="block-title">등록·신고 및 특허</h3>
+    <div class="doc-grid">
+      {
+        licenses.map((l) => (
+          <div class="doc-card">
+            <div class="doc-thumb">
+              {l.image ? (
+                <a href={l.image} target="_blank" rel="noopener" aria-label={`${l.name} 크게 보기`}>
+                  <img src={l.image} alt={l.name} loading="lazy" />
+                </a>
+              ) : (
+                <span class="doc-placeholder">
+                  <Icon name="doc" size={40} />
+                  {l.name}
+                </span>
+              )}
+            </div>
+            <div class="doc-body">
+              <h4>{l.name}</h4>
+              {l.number && <p>{l.number}</p>}
+              {l.issuer && <p>{l.issuer}</p>}
             </div>
           </div>
         ))
