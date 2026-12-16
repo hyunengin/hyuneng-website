@@ -1,29 +1,34 @@
 # ㈜현구조안전공사 홈페이지 프로젝트
 
-이 폴더는 ㈜현구조안전공사 회사 홈페이지(hyuneng.co.kr 예정)의 작업 폴더입니다.
+이 폴더는 ㈜현구조안전공사 회사 홈페이지(https://hyuneng.co.kr, 2026-10-27 공개)의 작업 폴더입니다.
 운영자는 코딩 경험이 없는 비전공자이며, 모든 수정은 Claude Code에 한국어로 지시하는 방식으로 이루어집니다.
 **지시를 받으면 설명보다 실제 수정을 우선하고, 수정 후에는 반드시 `npm run build`로 깨지지 않았는지 확인한 뒤 결과를 짧게 보고합니다.**
+운영을 새로 맡은 사람은 `인수인계서.md`를 먼저 읽습니다(계정 목록, 시작 방법, 현재 상태, 확인이 남은 일).
 
 ## 폴더 구조
 
 ```
 홈페이지/
 ├─ CLAUDE.md                 ← 이 파일 (운영 가이드)
+├─ 인수인계서.md             ← 담당자가 바뀔 때 읽는 문서 (계정 목록, 시작 방법, 현재 상태)
+├─ 배포가이드.md             ← 계정·배포·도메인·검색 등록·관리자 화면·방문 통계 설정 과정
 ├─ 제작계획.md               ← 기획·결정 사항
-├─ (주)현구조안전공사 홈페이지 제작 기획.pptx   ← 원본 기획안
-├─ 자료/                      ← 로고, 사진, 등록증 스캔 등 원본 자료 (사용자가 넣음)
+├─ 레퍼런스_분석.md          ← 제작 때 참고한 사이트 분석
+├─ (주)현구조엔지니어링 홈페이지 제작 기획.pptx   ← 원본 기획안
+├─ 자료/                      ← 로고, 사진, 등록증 스캔 등 원본 자료 (사용자가 넣음. 개인정보가 있어 GitHub에 올리지 않으므로 이 PC에만 있음)
 └─ site/                      ← 실제 홈페이지 코드 (Astro 정적 사이트)
    ├─ src/data/               ← ★ 내용 데이터. 대부분의 수정은 여기서 끝남
    │  ├─ company.json         회사 기본정보 (전화, 메일, 주소, 사업자번호, Formspree ID)
    │  ├─ nav.ts               메뉴 구조
    │  ├─ business.json        사업분야 4개 페이지 본문
-   │  ├─ performance.json     사업실적 표 (법원감정 186건 실제 데이터. 구조검토 행은 더 이상 화면에 쓰이지 않음)
-   │  ├─ structural-performance.json  구조검토 실적 (구조검토 394건 · 가시설 설계 170건, 2026-10 실제 데이터)
+   │  ├─ performance.json     사업실적 표 (법원감정 190건 실제 데이터, 2026-12 기준. 구조검토·안전진단 행은 더 이상 화면에 쓰이지 않음)
+   │  ├─ structural-performance.json  구조검토 실적 (구조검토 416건 · 가시설 설계 170건, 2026-12 기준 실제 데이터)
+   │  ├─ safety-performance.json      안전진단 실적 (안전점검 1건 · 안전관리계획서 검토 1건, 2026-12-02 추가)
    │  ├─ litigation-support.json      법원감정 송무지원 실적 (6건)
    │  ├─ history.json         연혁
    │  ├─ licenses.json        면허보유현황
    │  ├─ certificates.json    인증서
-   │  ├─ equipment.json       장비보유현황 (실제 장비 16종, 2026-10 반영)
+   │  ├─ equipment.json       장비보유현황 (실제 장비 17종)
    │  ├─ qualifications.json  보유 기술자격 (면허보유현황 페이지 맨 위, 그 아래에 "등록·신고 및 특허" 등록증 목록)
    │  └─ organization.json    조직도
    ├─ public/images/docs/     ← 등록증·인증서 이미지 (PDF → JPG 변환본, 개인정보 가림 처리됨)
@@ -45,6 +50,7 @@
 | "법원감정 실적에 ○○ 추가" | `site/src/data/performance.json` → `court-appraisal`의 `rows` 맨 앞에 추가 |
 | "구조검토 / 가시설 설계 실적에 ○○ 추가" | `site/src/data/structural-performance.json` → `structural-review` 또는 `temporary-works`의 `rows` 맨 앞에 `{ title, year, tags[] }` 추가 (현장명은 ○로 가림) |
 | "송무지원 실적 추가" | `site/src/data/litigation-support.json`에 `{ year, type(감정대응/사감정), client, title }` 추가 |
+| "안전점검 / 안전관리계획서 검토 실적에 ○○ 추가" | `site/src/data/safety-performance.json` → `safety-inspection` 또는 `safety-plan-review`의 `rows` 맨 앞에 `{ title, year, tags[] }` 추가 (현장명은 ○로 가림) |
 | "공지사항 올려줘" | `site/src/content/notices/YYYY-MM-DD-제목.md` 새로 생성 |
 | "전화번호 / 주소 / 사업자번호 바꿔줘" | `site/src/data/company.json` |
 | "등록증 이미지 넣어줘" | 이미지를 `site/public/images/docs/`에 복사 → `licenses.json`의 `image`에 `/images/docs/파일명` 입력 |
@@ -57,8 +63,8 @@
 
 ### 예시 데이터 주의
 `performance.json`의 `"sample": true` 항목은 디자인 확인용 예시입니다(화면에 "예시" 배지).
-법원감정은 2026-10-21 실제 186건, 구조검토·가시설 설계는 2026-10 `structural-performance.json`에 실제 데이터 반영 완료.
-`performance.json`의 구조검토 예시 행은 화면에 쓰이지 않으므로 신경 쓰지 않아도 됩니다.
+법원감정(190건)·구조검토·가시설 설계·안전진단은 실제 데이터가 반영되어 있습니다(2026-12 기준). 구조검토·가시설 설계는 `structural-performance.json`, 안전진단은 `safety-performance.json`을 씁니다.
+`performance.json`의 구조검토·안전진단 예시 행은 화면에 쓰이지 않으므로 신경 쓰지 않아도 됩니다.
 
 ### 법원감정 실적 갱신 방법
 - 원본: `자료/수행_사건_리스트_항목구분.xlsx` (열: 사건명, 개요, 토목/구조/원가·기성고/하자/누수/아파트/골프장 = Y 표시)
@@ -72,10 +78,10 @@
 
 ### 사업실적 공개/비공개
 `site/src/data/nav.ts`의 `businessAreas`에서 `performancePublic: true/false`로 분야별 실적 페이지 공개 여부를 정합니다.
-2026-10 기준 안전진단·원가계산은 실적이 없어 비공개(false), 법원감정·구조검토만 공개(true).
+2026-12 기준 원가계산만 실적이 없어 비공개(false), 법원감정·구조검토·안전진단은 공개(true). 안전진단은 2026-12-02 실적 등록과 함께 공개로 바꿈.
 메뉴, 메인 주요실적, 실적 페이지 생성이 모두 이 값을 따릅니다.
 사업분야 표시 순서도 `businessAreas` 배열 순서(2026-10: 법원감정 → 구조검토 → 안전진단 → 원가계산)를 따릅니다.
-- 실적 페이지 구조(2026-10-27 코덱스 작업분 반영): 법원감정은 탭 2개(법원감정 `/performance/court-appraisal`, 송무지원 `/performance/court-appraisal/litigation-support`), 구조검토는 `StructuralPerformance` 컴포넌트가 탭 2개(구조검토 `/performance/structural-review`, 가시설 설계 `/performance/structural-review/temporary-works`)를 그립니다. 왼쪽 하위메뉴는 `SubLayout`에서 접히는 메뉴로 표시
+- 실적 페이지 구조(2026-10-27 코덱스 작업분 반영): 법원감정은 탭 2개(법원감정 `/performance/court-appraisal`, 송무지원 `/performance/court-appraisal/litigation-support`), 구조검토는 `StructuralPerformance` 컴포넌트가 탭 2개(구조검토 `/performance/structural-review`, 가시설 설계 `/performance/structural-review/temporary-works`)를 그립니다. 안전진단은 `SafetyPerformance` 컴포넌트가 탭 2개(안전점검 `/performance/safety-diagnosis`, 안전관리계획서 검토 `/performance/safety-diagnosis/safety-plan-review`)를 그립니다(2026-12-02 추가). 왼쪽 하위메뉴는 `SubLayout`에서 접히는 메뉴로 표시
 
 ### 등록증·인증서 이미지 추가 방법
 1. PDF를 `자료/필요 이미지/`에 넣는다.
@@ -117,7 +123,7 @@ pinned: false
 - 견적분야 선택 항목은 `company.json`의 `inquiryCategories` 배열(순서대로 표시, 마지막 "기타" 유지). 메뉴 명칭과 별개로 관리
 
 ## 관리자 화면 (Sveltia CMS, 2026-10-27 설치)
-- 주소 https://hyuneng.co.kr/admin/ → **GitHub(으)로 로그인**(hyunengin 계정). 왼쪽 메뉴: 공지사항 · 연혁 · 사업실적(법원감정 실적 / 법원감정 송무지원 실적 / 구조검토·가시설 설계 실적)
+- 주소 https://hyuneng.co.kr/admin/ → **GitHub(으)로 로그인**(hyunengin 계정). 왼쪽 메뉴: 공지사항 · 연혁 · 사업실적(법원감정 실적 / 법원감정 송무지원 실적 / 구조검토·가시설 설계 실적 / 안전진단전문기관 실적)
 - 공지 올리기: 공지사항 → 새 공지 → 제목·날짜·요약·본문 입력 → 오른쪽 위 **저장**. 지우기: 공지를 열고 ⋮ 메뉴 → 삭제. 파일명은 `YYYY-MM-DD-제목.md` 로 자동 생성(한글 제목이면 한글 파일명)
 - 연혁·실적: 새 항목이 목록 맨 위에 추가됨(최신이 위). 사건번호·현장명·발주처는 ○로 가린 뒤 입력
 - 저장하면 GitHub `main` 에 바로 커밋되고 Cloudflare 가 1~2분 안에 배포. **그래서 Claude Code 로 작업을 시작하기 전에 `git pull origin main` 을 먼저 할 것**(안 하면 push 가 거부됨)
@@ -146,7 +152,7 @@ pinned: false
 ## 메모
 - 상호는 2026-10-21 수정안에 따라 ㈜현구조안전공사로 통일 (영문 HYUN STRUCTURAL SAFETY CORPORATION, 도메인·메일의 hyuneng 은 유지)
 - 안전진단전문기관 등록번호 표기는 "제 서울-489호"
-- 2차 수정안(2026-10-21): 사업분야 명칭은 "원가계산용역"(등록 전이라 '기관' 표기 금지), "건축·토목 구조검토 및 가시설 설계". 안전진단·원가계산 실적은 비공개 유지.
+- 2차 수정안(2026-10-21): 사업분야 명칭은 "원가계산용역"(등록 전이라 '기관' 표기 금지), "건축·토목 구조검토 및 가시설 설계". 안전진단·원가계산 실적은 비공개 유지(이후 안전진단은 2026-12-02 공개로 전환, 원가계산만 비공개).
 - 서브페이지 블록 간격은 `global.css`의 `.sub-content > * + .content-block` 규칙(72px)으로 통일. 간격이 좁아 보이면 이 값을 조정.
 - 중소기업확인서(2026-05)의 주소는 513호로 되어 있으나 최신 서류 기준 801호를 사용
 - 2026-10-27 검색 등록 완료: 네이버 서치어드바이저(소유확인·sitemap-index.xml 제출·메인 수집 요청), 구글 서치콘솔(URL 접두어 속성 `https://hyuneng.co.kr/`, 소유확인·sitemap-index.xml 제출·메인 색인 생성 요청). 절차는 `배포가이드.md` 8-3. 같은 날 배포·도메인·Formspree 도메인 제한·폼 테스트도 완료. 검색 반영은 며칠~몇 주 걸림
