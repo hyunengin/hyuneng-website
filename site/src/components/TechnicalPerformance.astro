@@ -1,21 +1,21 @@
 ---
-// 기술용역(사감정·송무지원) 실적. 데이터는 litigation-support.json, 한 표에 모두 보여 주고
-// type(사감정/기술용역/송무지원)은 구분 열과 위쪽 필터 버튼으로 나눠 볼 수 있습니다.
+// 기술용역(사감정·송무지원) 실적. 데이터는 litigation-support.json.
+// type(사감정/기술용역/송무지원)은 정렬과 관리용으로만 쓰고 화면에는 한 목록으로 보여 줍니다.
 import PerformanceTable from './PerformanceTable.astro';
-import SupportFilters from './SupportFilters.astro';
 import records from '../data/litigation-support.json';
 const order = ['사감정', '기술용역', '송무지원'];
 const rows = records
-  .map((r, i) => ({ ...r, i, tags: [r.type] }))
+  .map((r, i) => ({ ...r, i }))
   .sort((a, b) => b.year.localeCompare(a.year) || order.indexOf(a.type) - order.indexOf(b.type) || a.i - b.i);
-const filters = order.filter((t) => rows.some((r) => r.type === t));
 ---
-<SupportFilters data={{ filters, rows }} />
-<div class="support-table with-type">
-  <PerformanceTable columns={['발주처', '용역명', '구분', '수행연도']} keys={['client', 'title', 'tags', 'year']} rows={rows} />
+<p class="perf-total">전체 <span class="perf-total-num">{rows.length}</span></p>
+<div class="support-table">
+  <PerformanceTable columns={['발주처', '용역명', '수행연도']} keys={['client', 'title', 'year']} rows={rows} />
 </div>
 <p class="note">실적 목록은 수시로 갱신됩니다. 유사 업무의 세부 수행 내용은 견적문의를 통해 요청해 주세요.</p>
 <style>
+  .perf-total { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px; padding: 9px 16px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 14.5px; font-weight: 700; }
+  .perf-total-num { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); }
   .support-table :global(.table) { width: 100%; min-width: 0; table-layout: fixed; }
   .support-table :global(th),
   .support-table :global(td) { padding: 14px 12px; overflow-wrap: anywhere; }
@@ -23,14 +23,11 @@ const filters = order.filter((t) => rows.some((r) => r.type === t));
   .support-table :global(th:nth-child(2)) { width: 22%; }
   .support-table :global(th:last-child) { width: 90px; }
   .support-table :global(td:last-child) { white-space: nowrap; }
-  .with-type :global(th:nth-child(4)) { width: 100px; }
   @media (max-width: 600px) {
     .support-table :global(th),
     .support-table :global(td) { padding: 12px 5px; font-size: 12px; }
     .support-table :global(th:first-child) { width: 30px; }
     .support-table :global(th:nth-child(2)) { width: 24%; }
     .support-table :global(th:last-child) { width: 59px; }
-    .with-type :global(th:nth-child(4)) { width: 66px; }
-    .with-type :global(.tag) { padding: 2px 5px; font-size: 11px; }
   }
 </style>
