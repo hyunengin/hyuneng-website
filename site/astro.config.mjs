@@ -9,7 +9,8 @@ export default defineConfig({
   trailingSlash: 'ignore',
   // 옮긴 페이지의 옛 주소 → 새 주소
   redirects: {
-    '/performance/court-appraisal/litigation-support': '/performance/technical-services/litigation-support',
+    '/performance/court-appraisal/litigation-support': '/performance/technical-services',
+    '/performance/technical-services/litigation-support': '/performance/technical-services',
   },
   build: {
     format: 'directory',

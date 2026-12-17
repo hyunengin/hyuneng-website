@@ -49,7 +49,7 @@
 | "연혁에 2026.09 ○○ 추가해줘" | `site/src/data/history.json` (최신이 위로 오도록) |
 | "법원감정 실적에 ○○ 추가" | `site/src/data/performance.json` → `court-appraisal`의 `rows` 맨 앞에 추가 |
 | "구조검토 / 가시설 설계 실적에 ○○ 추가" | `site/src/data/structural-performance.json` → `structural-review` 또는 `temporary-works`의 `rows` 맨 앞에 `{ title, year, tags[] }` 추가 (현장명은 ○로 가림) |
-| "사감정 / 송무지원 실적 추가" | `site/src/data/litigation-support.json`에 `{ year, type(사감정/송무지원), client, title }` 추가 (기술용역 실적 페이지의 두 탭으로 나뉘어 표시) |
+| "사감정 / 송무지원 실적 추가" | `site/src/data/litigation-support.json`에 `{ year, type(사감정/기술용역/송무지원), client, title }` 추가 (type 은 사감정/기술용역/송무지원, 기술용역 실적 페이지 한 표에 구분 열로 표시) |
 | "안전점검 / 안전관리계획서 검토 실적에 ○○ 추가" | `site/src/data/safety-performance.json` → `safety-inspection` 또는 `safety-plan-review`의 `rows` 맨 앞에 `{ title, year, tags[] }` 추가 (현장명은 ○로 가림) |
 | "공지사항 올려줘" | `site/src/content/notices/YYYY-MM-DD-제목.md` 새로 생성 |
 | "전화번호 / 주소 / 사업자번호 바꿔줘" | `site/src/data/company.json` |
@@ -81,7 +81,7 @@
 2026-12 기준 원가계산만 실적이 없어 비공개(false), 법원감정·기술용역·구조검토·안전진단은 공개(true). 기술용역(사감정·송무지원)은 2026-12-17 사업분야로 추가(법원감정 바로 다음). 안전진단은 2026-12-02 실적 등록과 함께 공개로 바꿈.
 메뉴, 메인 주요실적, 실적 페이지 생성이 모두 이 값을 따릅니다.
 사업분야 표시 순서도 `businessAreas` 배열 순서(2026-12: 법원감정 → 기술용역 → 구조검토 → 안전진단 → 원가계산)를 따릅니다. 메인 사업분야 카드는 5칸 배치(`index.astro`의 `.biz-grid`).
-- 실적 페이지 구조(2026-10-27 코덱스 작업분 반영): 법원감정은 탭 없이 한 페이지 `/performance/court-appraisal`. 기술용역은 `TechnicalPerformance` 컴포넌트가 탭 2개(사감정 `/performance/technical-services`, 송무지원 `/performance/technical-services/litigation-support`)를 그림(2026-12-17, 예전 `/performance/court-appraisal/litigation-support` 주소는 `astro.config.mjs`의 redirects 로 새 주소로 이동). 왼쪽 하위메뉴 탭 이름은 `SubLayout.astro`의 `perfSubmenu`, 구조검토는 `StructuralPerformance` 컴포넌트가 탭 2개(구조검토 `/performance/structural-review`, 가시설 설계 `/performance/structural-review/temporary-works`)를 그립니다. 안전진단은 `SafetyPerformance` 컴포넌트가 탭 2개(안전점검 `/performance/safety-diagnosis`, 안전관리계획서 검토 `/performance/safety-diagnosis/safety-plan-review`)를 그립니다(2026-12-02 추가). 왼쪽 하위메뉴는 `SubLayout`에서 접히는 메뉴로 표시
+- 실적 페이지 구조(2026-10-27 코덱스 작업분 반영): 법원감정은 탭 없이 한 페이지 `/performance/court-appraisal`. 기술용역은 `TechnicalPerformance` 컴포넌트가 탭 없이 한 표(`/performance/technical-services`)로 그리고, 구분 열과 필터 버튼(사감정/기술용역/송무지원)으로 나눠 봄(2026-12-17. 예전 송무지원 주소들은 `astro.config.mjs`의 redirects 로 이 페이지로 이동). 왼쪽 하위메뉴 탭 이름은 `SubLayout.astro`의 `perfSubmenu`, 구조검토는 `StructuralPerformance` 컴포넌트가 탭 2개(구조검토 `/performance/structural-review`, 가시설 설계 `/performance/structural-review/temporary-works`)를 그립니다. 안전진단은 `SafetyPerformance` 컴포넌트가 탭 2개(안전점검 `/performance/safety-diagnosis`, 안전관리계획서 검토 `/performance/safety-diagnosis/safety-plan-review`)를 그립니다(2026-12-02 추가). 왼쪽 하위메뉴는 `SubLayout`에서 접히는 메뉴로 표시
 
 ### 등록증·인증서 이미지 추가 방법
 1. PDF를 `자료/필요 이미지/`에 넣는다.
