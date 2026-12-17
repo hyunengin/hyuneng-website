@@ -190,7 +190,7 @@ collections:
               - name: type
                 label: 구분
                 widget: select
-                options: [사감정, 송무지원]
+                options: [사감정, 기술용역, 송무지원]
               - name: client
                 label: 발주처
                 widget: string

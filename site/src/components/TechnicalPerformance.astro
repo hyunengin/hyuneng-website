@@ -1,5 +1,6 @@
 ---
 // 기술용역(사감정·송무지원) 실적. 데이터는 litigation-support.json 의 type 으로 나눕니다.
+// 사감정 탭에는 type 이 사감정·기술용역인 건을 함께 보여 주고 구분 열을 붙입니다.
 import PerformanceTable from './PerformanceTable.astro';
 import records from '../data/litigation-support.json';
 interface Props { category?: '사감정' | '송무지원' }
@@ -10,14 +11,20 @@ const tabs = [
 ];
 const path = Astro.url.pathname.replace(/\/$/, '');
 const rows = records
-  .filter((r) => r.type === category)
-  .sort((a, b) => b.year.localeCompare(a.year));
+  .filter((r) => (category === '사감정' ? r.type === '사감정' || r.type === '기술용역' : r.type === category))
+  .sort((a, b) => b.year.localeCompare(a.year))
+  .map((r) => ({ ...r, tags: [r.type] }));
+const showType = category === '사감정';
 ---
 <nav class="performance-tabs" aria-label="기술용역 실적 구분">
   {tabs.map((tab) => <a href={tab.href} aria-current={path === tab.href ? 'page' : undefined}>{tab.label}</a>)}
 </nav>
-<div class="support-table">
-  <PerformanceTable columns={['발주처', '용역명', '수행연도']} keys={['client', 'title', 'year']} rows={rows} />
+<div class:list={['support-table', { 'with-type': showType }]}>
+  <PerformanceTable
+    columns={showType ? ['발주처', '용역명', '구분', '수행연도'] : ['발주처', '용역명', '수행연도']}
+    keys={showType ? ['client', 'title', 'tags', 'year'] : ['client', 'title', 'year']}
+    rows={rows}
+  />
 </div>
 <p class="note">실적 목록은 수시로 갱신됩니다. 유사 업무의 세부 수행 내용은 견적문의를 통해 요청해 주세요.</p>
 <style>
@@ -32,11 +39,14 @@ const rows = records
   .support-table :global(th:nth-child(2)) { width: 22%; }
   .support-table :global(th:last-child) { width: 90px; }
   .support-table :global(td:last-child) { white-space: nowrap; }
+  .with-type :global(th:nth-child(4)) { width: 100px; }
   @media (max-width: 600px) {
     .support-table :global(th),
     .support-table :global(td) { padding: 12px 5px; font-size: 12px; }
     .support-table :global(th:first-child) { width: 30px; }
     .support-table :global(th:nth-child(2)) { width: 24%; }
     .support-table :global(th:last-child) { width: 59px; }
+    .with-type :global(th:nth-child(4)) { width: 66px; }
+    .with-type :global(.tag) { padding: 2px 5px; font-size: 11px; }
   }
 </style>
