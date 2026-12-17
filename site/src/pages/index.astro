@@ -34,7 +34,7 @@ const perfAreas = orderedBusiness.filter((b) => publicSlugs.has(b.slug));
       <SectionHead
         eyebrow="BUSINESS"
         title="사업분야"
-        desc="건설 분야의 기술적 판단과 법률적 쟁점을 함께 다루는 네 가지 전문 영역입니다."
+        desc="건설 분야의 기술적 판단과 법률적 쟁점을 함께 다루는 다섯 가지 전문 영역입니다."
       />
       <div class="grid grid-4 biz-grid">
         {
@@ -218,6 +218,16 @@ const perfAreas = orderedBusiness.filter((b) => publicSlugs.has(b.slug));
   .biz-card .link-arrow {
     margin-top: 8px;
     font-size: 15px;
+  }
+
+  .biz-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 1200px) {
+    .biz-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   /* 신뢰 요소 */
@@ -446,6 +456,9 @@ const perfAreas = orderedBusiness.filter((b) => publicSlugs.has(b.slug));
     }
   }
   @media (max-width: 768px) {
+    .biz-grid {
+      grid-template-columns: 1fr;
+    }
     .trust {
       grid-template-columns: 1fr;
     }

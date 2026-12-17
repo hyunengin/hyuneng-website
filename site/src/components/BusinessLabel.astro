@@ -1,9 +1,14 @@
 ---
 interface Props { text: string }
 const { text } = Astro.props;
-const structural = text === '건축·토목 구조검토 및 가시설 설계';
+// 긴 분야명은 두 줄로 나눠 표시합니다.
+const lines: Record<string, [string, string]> = {
+  '건축·토목 구조검토 및 가시설 설계': ['건축·토목구조검토', '가시설 설계'],
+  '기술용역(사감정·송무지원)': ['기술용역', '(사감정·송무지원)'],
+};
+const split = lines[text];
 ---
-{structural ? <><span class="label-line">건축·토목구조검토</span><br /><span class="label-line">가시설 설계</span></> : text}
+{split ? <><span class="label-line">{split[0]}</span><br /><span class="label-line">{split[1]}</span></> : text}
 <style>
   .label-line { white-space: nowrap; }
 </style>

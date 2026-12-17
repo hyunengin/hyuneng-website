@@ -2,7 +2,7 @@
 import SafetyPerformance from '../../components/SafetyPerformance.astro';
 import StructuralPerformance from '../../components/StructuralPerformance.astro';
 import SubLayout from '../../layouts/SubLayout.astro';
-import CourtPerformanceTabs from '../../components/CourtPerformanceTabs.astro';
+import TechnicalPerformance from '../../components/TechnicalPerformance.astro';
 import PerformanceTable from '../../components/PerformanceTable.astro';
 import Icon from '../../components/Icon.astro';
 import performance from '../../data/performance.json';
@@ -14,7 +14,7 @@ export function getStaticPaths() {
     .filter((a) => a.performancePublic)
     .map((a) => ({
       params: { slug: a.slug },
-      props: { area: a, data: performance[a.slug] },
+      props: { area: a, data: (performance as Record<string, unknown>)[a.slug] ?? { columns: [], keys: [], rows: [] } },
     }));
 }
 type Area = (typeof businessAreas)[number];
@@ -36,8 +36,7 @@ const count = (tag: string) =>
   section="performance"
 
 >
-  {area.slug === 'structural-review' ? <StructuralPerformance /> : area.slug === 'safety-diagnosis' ? <SafetyPerformance /> : <>
-  {area.slug === 'court-appraisal' && <CourtPerformanceTabs />}
+  {area.slug === 'technical-services' ? <TechnicalPerformance /> : area.slug === 'structural-review' ? <StructuralPerformance /> : area.slug === 'safety-diagnosis' ? <SafetyPerformance /> : <>
   {
     filters.length > 0 && (
       <div class="perf-filters" data-perf-filters>

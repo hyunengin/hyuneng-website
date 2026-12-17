@@ -170,13 +170,13 @@ collections:
             widget: hidden
             default: {"columns":["발주처","용역명","수행연도"],"keys":["client","title","year"],"rows":[{"client":"㈜○○종합건설","title":"○○ 근린생활시설 해체공사 해체계획서 작성","year":"2026","sample":true},{"client":"○○건축사사무소","title":"○○ 증축공사 구조안전성 검토","year":"2025","sample":true},{"client":"㈜○○건설","title":"○○ 현장 흙막이 가시설 구조검토","year":"2025","sample":true}]}
 
-      # 송무지원: site/src/data/litigation-support.json
+      # 기술용역(사감정·송무지원): site/src/data/litigation-support.json
       - name: litigation-support
-        label: 법원감정 송무지원 실적
+        label: 기술용역 실적 (사감정·송무지원)
         file: site/src/data/litigation-support.json
         fields:
           - name: items
-            label: 송무지원 목록
+            label: 사감정·송무지원 목록
             label_singular: 실적
             widget: list
             root: true
@@ -190,7 +190,7 @@ collections:
               - name: type
                 label: 구분
                 widget: select
-                options: [감정대응, 사감정]
+                options: [사감정, 송무지원]
               - name: client
                 label: 발주처
                 widget: string
