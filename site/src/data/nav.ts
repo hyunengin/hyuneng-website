@@ -55,6 +55,13 @@ export const nav: NavItem[] = [
       .map((b) => ({ label: b.label, href: `/performance/${b.slug}` })),
   },
   {
+    key: 'faq',
+    label: '자주 묻는 질문',
+    en: 'FAQ',
+    href: '/faq',
+    children: [],
+  },
+  {
     key: 'notice',
     label: '공지사항',
     en: 'NOTICE',

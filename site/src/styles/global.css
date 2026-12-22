@@ -783,6 +783,9 @@ table {
     padding-top: 0;
     padding-bottom: 80px;
   }
+  .sub-body.no-side {
+    padding-top: 40px;
+  }
   .sub-side {
     position: static;
     margin: 0 calc(-1 * var(--gutter));

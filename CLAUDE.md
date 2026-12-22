@@ -53,6 +53,7 @@
 | "안전점검 / 안전관리계획서 검토 실적에 ○○ 추가" | `site/src/data/safety-performance.json` → `safety-inspection` 또는 `safety-plan-review`의 `rows` 맨 앞에 `{ title, year, tags[] }` 추가 (현장명은 ○로 가림) |
 | "회사 소개 문단 바꿔줘" (메인·인사말 페이지) | `site/src/data/company.json` → `intro` (AI 검색용 회사 정보에도 같이 들어감) |
 | "검색·AI용 회사 정보(JSON-LD) 수정" | `site/src/data/structured-data.ts` (대부분 company.json·licenses.json·qualifications.json 에서 자동으로 가져옴. 상담시간은 여기도 같이 수정) |
+| "자주 묻는 질문(FAQ) 추가·수정" | `site/src/data/faq.json` (화면과 FAQPage 구조화 데이터에 함께 반영) |
 | "공지사항 올려줘" | `site/src/content/notices/YYYY-MM-DD-제목.md` 새로 생성 |
 | "전화번호 / 주소 / 사업자번호 바꿔줘" | `site/src/data/company.json` |
 | "등록증 이미지 넣어줘" | 이미지를 `site/public/images/docs/`에 복사 → `licenses.json`의 `image`에 `/images/docs/파일명` 입력 |
