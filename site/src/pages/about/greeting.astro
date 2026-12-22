@@ -41,6 +41,14 @@ import company from '../../data/company.json';
       <span class="greeting-visual-en">{company.nameEn}</span>
     </div>
   </div>
+
+  <!-- 회사 소개 한 문단 (company.json 의 intro) -->
+  <section class="content-block">
+    <h3 class="block-title">회사 소개</h3>
+    <div class="prose">
+      {company.intro.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
 </SubLayout>
 
 <style>

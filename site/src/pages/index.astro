@@ -28,6 +28,20 @@ const perfAreas = orderedBusiness.filter((b) => publicSlugs.has(b.slug));
 <BaseLayout>
   <HeroSlider />
 
+  <!-- 회사 소개 한 문단 (company.json 의 intro) -->
+  <section class="section-tight section-alt home-intro" aria-labelledby="home-intro-title">
+    <div class="container home-intro-inner">
+      <div>
+        <span class="eyebrow">ABOUT US</span>
+        <h2 id="home-intro-title">{company.name}</h2>
+      </div>
+      <div class="prose">
+        {company.intro.map((p) => <p>{p}</p>)}
+        <a class="link-arrow" href="/about/greeting">회사소개 보기 <Icon name="arrow" size={16} /></a>
+      </div>
+    </div>
+  </section>
+
   <!-- 사업분야 -->
   <section class="section" id="business">
     <div class="container">
@@ -185,6 +199,28 @@ const perfAreas = orderedBusiness.filter((b) => publicSlugs.has(b.slug));
 </BaseLayout>
 
 <style>
+  /* 회사 소개 */
+  .home-intro-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .home-intro h2 {
+    font-size: clamp(24px, 2.6vw, 32px);
+    color: var(--navy);
+  }
+  .home-intro .link-arrow {
+    margin-top: 20px;
+    font-size: 15px;
+  }
+  @media (max-width: 1024px) {
+    .home-intro-inner {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+
   /* 사업분야 */
   .biz-card {
     display: flex;

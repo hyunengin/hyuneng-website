@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import company from '../data/company.json';
+import { organizationLd, toJsonLd } from '../data/structured-data';
 
 interface Props {
   title?: string;
@@ -43,6 +44,8 @@ const cfToken = company.analytics?.cloudflareToken;
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
     />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <!-- 검색엔진·AI 검색용 회사 정보 (src/data/structured-data.ts) -->
+    <script is:inline type="application/ld+json" set:html={toJsonLd(organizationLd)} />
     <slot name="head" />
   </head>
   <body class={bodyClass}>
