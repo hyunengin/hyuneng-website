@@ -27,12 +27,12 @@ export const organizationLd = {
     streetAddress: company.address.replace('서울특별시 성동구 ', ''),
   },
   hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('서울특별시 성동구 연무장5가길 25')}`,
-  // company.json 의 hours(월–금 10:00 – 16:30)를 바꾸면 여기도 같이 바꿉니다.
+  // company.json 의 hours(월–금 09:00 – 17:00)를 바꾸면 여기도 같이 바꿉니다.
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-    opens: '10:00',
-    closes: '16:30',
+    opens: '09:00',
+    closes: '17:00',
   },
   areaServed: { '@type': 'Country', name: '대한민국' },
   employee: {
