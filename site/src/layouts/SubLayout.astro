@@ -12,8 +12,10 @@ interface Props {
   description?: string;
   en?: string;
   hideSide?: boolean;
+  activeHref?: string; // 왼쪽 메뉴에서 켜 둘 항목 주소 (비우면 현재 주소로 판단)
+  wide?: boolean; // 왼쪽 메뉴를 더 옆으로 보내고 본문을 넓게
 }
-const { title, section, description, en, hideSide = false } = Astro.props;
+const { title, section, description, en, hideSide = false, activeHref, wide = false } = Astro.props;
 const item = findNav(section);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const hasSide = item.children.length > 0 && !hideSide;
@@ -65,7 +67,7 @@ const perfSubmenu: Record<string, [string, string, string]> = {
     </div>
   </section>
 
-  <div class:list={['container', 'sub-body', { 'no-side': !hasSide }]}>
+  <div class:list={['container', 'sub-body', { 'no-side': !hasSide, wide }]}>
     {
       hasSide && (
         <aside class="sub-side">
@@ -85,7 +87,7 @@ const perfSubmenu: Record<string, [string, string, string]> = {
                       </ul>
                     </details>
                   ) : (
-                    <a href={c.href} class:list={{ 'is-active': c.href === path || path.startsWith(c.href + '/') }}>
+                    <a href={c.href} class:list={{ 'is-active': activeHref ? c.href === activeHref : c.href === path || path.startsWith(c.href + '/') }}>
                       <BusinessLabel text={c.label} />
                     </a>
                   )}

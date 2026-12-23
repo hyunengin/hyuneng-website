@@ -98,6 +98,7 @@
 ---
 title: "제목"
 date: 2026-10-19
+category: 공지   # 공지 또는 소식 (안 쓰면 공지)
 summary: "목록에 보이는 한 줄 요약 (선택)"
 pinned: false
 ---

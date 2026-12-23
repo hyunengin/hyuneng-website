@@ -73,7 +73,10 @@ export const nav: NavItem[] = [
     label: '공지사항',
     en: 'NOTICE',
     href: '/notice',
-    children: [],
+    children: [
+      { label: '공지', href: '/notice' },
+      { label: '소식', href: '/notice/news' },
+    ],
   },
   {
     key: 'inquiry',

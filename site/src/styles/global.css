@@ -437,6 +437,14 @@ table {
 .sub-body.no-side {
   grid-template-columns: minmax(0, 1fr);
 }
+/* 공지사항처럼 글 목록을 넓게 쓰는 페이지 */
+@media (min-width: 1025px) {
+  .sub-body.wide {
+    max-width: 1400px;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 48px;
+  }
+}
 .sub-side {
   position: sticky;
   top: calc(var(--header-h) + 24px);
@@ -529,6 +537,20 @@ table {
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   color: var(--muted);
   font-size: 15px;
+}
+
+/* 공지사항 구분(공지·소식) 표시 */
+.notice-cat {
+  display: inline-block;
+  flex: none;
+  margin-right: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--blue-tint);
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 700;
+  vertical-align: 1px;
 }
 
 /* 체크리스트 */

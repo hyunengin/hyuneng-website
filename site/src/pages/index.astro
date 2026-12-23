@@ -173,7 +173,7 @@ const perfAreas = orderedBusiness.filter((b) => publicSlugs.has(b.slug));
     <div class="container notice-home">
       <div class="notice-head">
         <SectionHead eyebrow="NOTICE" title="공지사항" />
-        <a class="link-arrow" href="/notice">전체 보기 <Icon name="arrow" size={16} /></a>
+        <a class="link-arrow" href="/notice">더 보기 <Icon name="arrow" size={16} /></a>
       </div>
       <ul class="notice-list">
         {
@@ -185,6 +185,7 @@ const perfAreas = orderedBusiness.filter((b) => publicSlugs.has(b.slug));
                 <a href={`/notice/${n.id}`}>
                   <span class="notice-title">
                     {n.data.pinned && <Icon name="bell" size={16} />}
+                    <span class="notice-cat">{n.data.category}</span>
                     {n.data.title}
                   </span>
                   <time datetime={n.data.date.toISOString()}>{fmt(n.data.date)}</time>

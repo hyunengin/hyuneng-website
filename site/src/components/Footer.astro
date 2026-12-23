@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
     <nav class="footer-nav" aria-label="푸터 메뉴">
       {
         nav
-          .filter((n) => n.children.length > 0)
+          .filter((n) => n.children.length > 0 && n.key !== 'notice') // 공지사항은 아래 고객센터 칸에 있음
           .map((item) => (
             <div class="footer-col">
               <p class="footer-col-title">{item.label}</p>

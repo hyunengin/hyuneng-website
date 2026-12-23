@@ -43,7 +43,7 @@ collections:
     format: yaml-frontmatter
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     sortable_fields: [date, title]
-    summary: "{{date}} · {{title}}"
+    summary: "{{date}} · [{{category}}] {{title}}"
     fields:
       - name: title
         label: 제목
@@ -54,6 +54,12 @@ collections:
         format: YYYY-MM-DD
         time_format: false
         default: "{{now}}"
+      - name: category
+        label: 구분
+        widget: select
+        options: [공지, 소식]
+        default: 공지
+        hint: 안내할 내용이면 공지, 회사 활동·근황이면 소식을 고릅니다.
       - name: summary
         label: 한 줄 요약
         widget: string

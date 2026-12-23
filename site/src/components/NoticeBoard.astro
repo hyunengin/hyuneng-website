@@ -1,0 +1,122 @@
+---
+// 공지사항 목록. category(공지·소식)에 해당하는 글만 보여 줍니다.
+import SubLayout from '../layouts/SubLayout.astro';
+import Icon from './Icon.astro';
+import { getCollection } from 'astro:content';
+import type { noticeCategories } from '../content.config';
+
+interface Props {
+  category: (typeof noticeCategories)[number];
+  description: string;
+  href: string; // 왼쪽 메뉴에서 켜 둘 항목
+}
+const { category, description, href } = Astro.props;
+
+const notices = (await getCollection('notices', (n) => n.data.category === category)).sort((a, b) => {
+  if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
+  return b.data.date.getTime() - a.data.date.getTime();
+});
+const fmt = (d: Date) =>
+  `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+---
+
+<SubLayout title={category} section="notice" description={description} activeHref={href} wide>
+  <ul class="notice-board">
+    {
+      notices.length === 0 ? (
+        <li class="notice-board-empty">등록된 글이 없습니다.</li>
+      ) : (
+        notices.map((n) => (
+          <li>
+            <a href={`/notice/${n.id}`}>
+              <span class="nb-main">
+                <span class="nb-title">
+                  <span class="notice-cat">{n.data.category}</span>
+                  {n.data.title}
+                  {n.data.pinned && <Icon name="bell" size={17} />}
+                </span>
+                {n.data.summary && <span class="nb-summary">{n.data.summary}</span>}
+              </span>
+              <time datetime={n.data.date.toISOString()}>{fmt(n.data.date)}</time>
+            </a>
+          </li>
+        ))
+      )
+    }
+  </ul>
+</SubLayout>
+
+<style>
+  .notice-board {
+    list-style: none;
+    padding: 0;
+    border-top: 2px solid var(--navy);
+  }
+  .notice-board li {
+    border-bottom: 1px solid var(--line);
+  }
+  .notice-board a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 110px;
+    gap: 24px;
+    align-items: center;
+    padding: 28px 16px;
+    transition: background 0.15s;
+  }
+  .notice-board a:hover {
+    background: var(--bg-2);
+  }
+  .nb-main {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .nb-title {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .notice-board a:hover .nb-title {
+    color: var(--navy);
+  }
+  .nb-title :global(svg) {
+    display: inline-block;
+    margin-left: 4px;
+    vertical-align: -2px;
+    color: var(--blue);
+  }
+  .nb-summary {
+    font-size: 16px;
+    color: var(--ink-2);
+  }
+  .notice-board time {
+    color: var(--muted);
+    font-size: 15px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .notice-board-empty {
+    padding: 64px 20px;
+    text-align: center;
+    color: var(--muted);
+  }
+  @media (max-width: 768px) {
+    .notice-board a {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      padding: 22px 4px;
+    }
+    .nb-title {
+      font-size: 18px;
+    }
+    .nb-summary {
+      font-size: 15px;
+    }
+    .notice-board time {
+      text-align: left;
+      font-size: 14px;
+    }
+  }
+</style>
