@@ -1,0 +1,92 @@
+---
+// 인재채용 목록. 공고 내용은 src/data/recruit.json 의 jobs 에서 고칩니다.
+// jobs 를 비우면 "공고 없음" 안내가 나옵니다. 상세 페이지는 [slug].astro
+import SubLayout from '../../layouts/SubLayout.astro';
+import company from '../../data/company.json';
+import recruit from '../../data/recruit.json';
+
+const { jobs, apply } = recruit;
+---
+
+<SubLayout title="인재채용" section="recruit" description={`${company.name}와 함께할 분을 찾습니다.`}>
+  {
+    jobs.length === 0 ? (
+      <p class="job-empty">현재 진행 중인 채용 공고가 없습니다.</p>
+    ) : (
+      <ul class="job-list">
+        {jobs.map((j) => (
+          <li>
+            <a href={`/recruit/${j.slug}`}>
+              <h3>
+                <span class="job-open" data-deadline={j.deadline}>[채용중]</span> {j.title}
+              </h3>
+              <p>
+                {j.career} · {j.headcount} 모집 · {j.deadline} 마감
+              </p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <p class="note">
+    채용 문의: <a href={`tel:${apply.tel}`}>{apply.tel}</a>
+  </p>
+</SubLayout>
+
+<script>
+  // 마감일(한국 시간 자정까지)이 지난 공고는 [채용중] 표시를 뺍니다.
+  document.querySelectorAll<HTMLElement>('.job-open').forEach((el) => {
+    const end = new Date(`${el.dataset.deadline!.replaceAll('.', '-')}T23:59:59+09:00`);
+    if (Date.now() > end.getTime()) el.remove();
+  });
+</script>
+
+<style>
+  .job-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  .job-list a {
+    display: block;
+    padding: 26px 30px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .job-list a:hover {
+    border-color: var(--blue-line);
+    box-shadow: var(--shadow-md);
+  }
+  .job-list h3 {
+    font-size: 20px;
+    color: var(--navy);
+  }
+  .job-open {
+    color: var(--blue);
+  }
+  .job-list p {
+    margin-top: 6px;
+    color: var(--ink-2);
+  }
+  .job-list a:hover h3 {
+    color: var(--blue);
+  }
+  .job-empty {
+    padding: 48px 20px;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--muted);
+  }
+  @media (max-width: 768px) {
+    .job-list a {
+      padding: 22px 20px;
+    }
+  }
+</style>

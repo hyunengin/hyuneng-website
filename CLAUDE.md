@@ -54,6 +54,7 @@
 | "회사 소개 문단 바꿔줘" (메인·인사말 페이지) | `site/src/data/company.json` → `intro` (AI 검색용 회사 정보에도 같이 들어감) |
 | "검색·AI용 회사 정보(JSON-LD) 수정" | `site/src/data/structured-data.ts` (대부분 company.json·licenses.json·qualifications.json 에서 자동으로 가져옴. 상담시간은 여기도 같이 수정) |
 | "자주 묻는 질문(FAQ) 추가·수정" | `site/src/data/faq.json` (화면과 FAQPage 구조화 데이터에 함께 반영) |
+| "채용 공고 추가·수정·마감" (인재채용 페이지) | `site/src/data/recruit.json` → `jobs` (공고 1개 = 목록 1칸 + 상세 페이지 `/recruit/slug`. 목록 제목 앞 [채용중] 표시는 `deadline`(YYYY.MM.DD)이 지나면 자동으로 사라지지만, 공고 자체는 자동으로 내려가지 않으므로 끝난 공고는 지울 것. 모두 지우면 "공고 없음" 안내 표시) |
 | "공지사항 올려줘" | `site/src/content/notices/YYYY-MM-DD-제목.md` 새로 생성 |
 | "전화번호 / 주소 / 사업자번호 바꿔줘" | `site/src/data/company.json` |
 | "등록증 이미지 넣어줘" | 이미지를 `site/public/images/docs/`에 복사 → `licenses.json`의 `image`에 `/images/docs/파일명` 입력 |

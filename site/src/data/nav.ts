@@ -62,6 +62,13 @@ export const nav: NavItem[] = [
     children: [],
   },
   {
+    key: 'recruit',
+    label: '인재채용',
+    en: 'RECRUIT',
+    href: '/recruit',
+    children: [],
+  },
+  {
     key: 'notice',
     label: '공지사항',
     en: 'NOTICE',

@@ -1,0 +1,138 @@
+---
+// 인재채용 상세. 내용은 src/data/recruit.json 의 jobs 에서 고칩니다.
+import SubLayout from '../../layouts/SubLayout.astro';
+import Icon from '../../components/Icon.astro';
+import recruit from '../../data/recruit.json';
+
+export function getStaticPaths() {
+  return recruit.jobs.map((job) => ({ params: { slug: job.slug }, props: { job } }));
+}
+const { job } = Astro.props;
+const { apply } = recruit;
+
+const summary = [
+  ['모집 인원', job.headcount],
+  ['직급', job.position],
+  ['경력', job.career],
+  ['학력', job.education],
+  ['고용 형태', job.employment],
+  ['급여', job.pay],
+  ['근무 시간', job.hours],
+  ['근무지', recruit.location],
+].filter(([, value]) => value);
+const blocks: [string, string[]][] = [
+  ['담당 업무', job.duties],
+  ['자격 요건', job.requirements],
+  ['우대 사항', job.preferred],
+  ['복리후생', job.benefits],
+];
+const mailto = `mailto:${apply.email}?subject=${encodeURIComponent(`[입사지원] ${job.title}`)}`;
+---
+
+<SubLayout
+  title={job.title}
+  section="recruit"
+  description={`${job.career} · ${job.headcount} 모집 · ${job.deadline} 마감`}
+>
+  <section class="content-block">
+    <h3 class="block-title">모집 개요</h3>
+    <dl class="job-table">
+      {
+        summary.map(([label, value]) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  {
+    blocks.map(([title, items]) => (
+      <section class="content-block">
+        <h3 class="block-title">{title}</h3>
+        <ul class="job-items">
+          {items.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <section class="content-block">
+    <h3 class="block-title">지원 방법</h3>
+    <dl class="job-table">
+      <div>
+        <dt>접수 방법</dt>
+        <dd>이메일 접수 <a href={mailto}>{apply.email}</a></dd>
+      </div>
+      <div>
+        <dt>접수 마감</dt>
+        <dd>{job.deadline} (채용 시 일찍 마감될 수 있습니다)</dd>
+      </div>
+      <div>
+        <dt>제출 서류</dt>
+        <dd>{job.documents.map((d) => <span class="line">{d}</span>)}</dd>
+      </div>
+      <div>
+        <dt>전형 절차</dt>
+        <dd>{recruit.process}</dd>
+      </div>
+      <div>
+        <dt>문의전화</dt>
+        <dd><a href={`tel:${apply.tel}`}>{apply.tel}</a></dd>
+      </div>
+    </dl>
+    <div class="job-actions">
+      <a class="btn btn-primary" href={mailto}><Icon name="mail" size={18} /> 이메일로 지원하기</a>
+      <a class="btn btn-outline" href="/recruit">채용 목록</a>
+    </div>
+  </section>
+</SubLayout>
+
+<style>
+  .content-block + .content-block {
+    margin-top: 44px;
+  }
+  .job-table {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .job-table div {
+    display: flex;
+    gap: 20px;
+    padding: 13px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .job-table dt {
+    flex: none;
+    width: 88px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .job-table dd {
+    margin: 0;
+    color: var(--ink);
+  }
+  .job-table a {
+    color: var(--blue);
+    font-weight: 600;
+  }
+  .job-table .line {
+    display: block;
+  }
+  .job-items {
+    padding-left: 22px;
+    display: grid;
+    gap: 8px;
+    color: var(--ink-2);
+  }
+  .job-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+</style>
