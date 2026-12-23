@@ -33,7 +33,7 @@ const perfAreas = orderedBusiness.filter((b) => publicSlugs.has(b.slug));
     <div class="container home-intro-inner">
       <div>
         <span class="eyebrow">ABOUT US</span>
-        <h2 id="home-intro-title">{company.name}</h2>
+        <h1 id="home-intro-title">{company.name}</h1>
       </div>
       <div class="prose">
         {company.intro.map((p) => <p>{p}</p>)}
@@ -206,7 +206,7 @@ const perfAreas = orderedBusiness.filter((b) => publicSlugs.has(b.slug));
     gap: 48px;
     align-items: start;
   }
-  .home-intro h2 {
+  .home-intro h1 {
     font-size: clamp(24px, 2.6vw, 32px);
     color: var(--navy);
   }
